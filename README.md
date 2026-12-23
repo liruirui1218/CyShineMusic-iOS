@@ -1,3 +1,9 @@
+# 栖弦 CyShineMusic iOS 移植版（非官方）
+
+> 本仓库是上游项目 [KevinllBin/CyShineMusic](https://github.com/KevinllBin/CyShineMusic) v1.1.5 的非官方 iOS 移植版，补了 iOS 工程与播放插件适配，编译产出未签名 IPA。原项目只发布 Android 版；本仓库与上游作者无关，问题反馈请先区分是上游问题还是 iOS 移植问题。
+
+---
+
 <div align="center">
   <img src="./logo.png" width="112" alt="CyshineMusic Logo">
   <h1>CyshineMusic</h1>
