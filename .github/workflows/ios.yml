@@ -1,0 +1,60 @@
+name: Build iOS unsigned IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Restore binary assets
+        run: |
+          for f in $(find . -name '*.png.b64'); do base64 -d "$f" > "${f%.b64}"; done
+          ls -lh logo.png
+      - name: Generate iOS project
+        run: |
+          flutter create --platforms=ios --org com.cyshine --project-name cy_shine_music --no-pub .
+          python3 tools/ios/patch_ios.py .
+          # App icon from logo.png
+          python3 - <<'PY'
+          from PIL import Image
+          import json, pathlib
+          src = Image.open("logo.png").convert("RGB")
+          icon_dir = pathlib.Path("ios/Runner/Assets.xcassets/AppIcon.appiconset")
+          contents = json.loads((icon_dir / "Contents.json").read_text())
+          for img in contents["images"]:
+              size = float(img["size"].split("x")[0]) * float(img["scale"].replace("x", ""))
+              name = f"icon-{int(size)}.png"
+              src.resize((int(size), int(size))).save(icon_dir / name)
+              img["filename"] = name
+          (icon_dir / "Contents.json").write_text(json.dumps(contents, indent=2))
+          PY
+      - name: Pub get
+        run: flutter pub get
+      - name: Build unsigned
+        run: flutter build ios --release --no-codesign
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry CyShineMusic-1.1.5-unsigned.ipa Payload
+          ls -lh CyShineMusic-1.1.5-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CyShineMusic-unsigned-ipa
+          path: CyShineMusic-1.1.5-unsigned.ipa
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-v1.1.5
+          name: 栖弦 iOS v1.1.5 未签名
+          files: CyShineMusic-1.1.5-unsigned.ipa
