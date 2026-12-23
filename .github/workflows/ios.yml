@@ -18,25 +18,37 @@ jobs:
           cache: true
       - name: Restore binary assets
         run: |
-          for f in $(find . -name '*.png.b64'); do base64 -d "$f" > "${f%.b64}"; done
+          python3 - <<'PY'
+          import base64, pathlib
+          for p in pathlib.Path('.').rglob('*.png.b64'):
+              out = pathlib.Path(str(p)[:-4])
+              out.write_bytes(base64.b64decode(p.read_text()))
+              print('restored', out)
+          PY
           ls -lh logo.png
       - name: Generate iOS project
         run: |
+          cp -R lib /tmp/lib-backup
+          cp pubspec.yaml /tmp/pubspec-backup.yaml
+          cp pubspec.lock /tmp/pubspec-backup.lock || true
           flutter create --platforms=ios --org com.cyshine --project-name cy_shine_music --no-pub .
+          rm -rf lib && cp -R /tmp/lib-backup lib
+          cp /tmp/pubspec-backup.yaml pubspec.yaml
+          cp /tmp/pubspec-backup.lock pubspec.lock || true
           python3 tools/ios/patch_ios.py .
-          # App icon from logo.png
           python3 - <<'PY'
-          from PIL import Image
-          import json, pathlib
-          src = Image.open("logo.png").convert("RGB")
+          import json, pathlib, subprocess
           icon_dir = pathlib.Path("ios/Runner/Assets.xcassets/AppIcon.appiconset")
           contents = json.loads((icon_dir / "Contents.json").read_text())
           for img in contents["images"]:
-              size = float(img["size"].split("x")[0]) * float(img["scale"].replace("x", ""))
-              name = f"icon-{int(size)}.png"
-              src.resize((int(size), int(size))).save(icon_dir / name)
+              size = int(float(img["size"].split("x")[0]) * float(img["scale"].replace("x", "")))
+              name = f"icon-{size}.png"
+              subprocess.run(["sips", "-z", str(size), str(size), "logo.png",
+                              "--out", str(icon_dir / name)], check=True,
+                             capture_output=True)
               img["filename"] = name
           (icon_dir / "Contents.json").write_text(json.dumps(contents, indent=2))
+          print("icons done")
           PY
       - name: Pub get
         run: flutter pub get
