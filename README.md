@@ -5,7 +5,7 @@
 ---
 
 <div align="center">
-  <img src="./logo.png" width="112" alt="CyshineMusic Logo">
+  <img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/logo.png" width="112" alt="CyshineMusic Logo">
   <h1>CyshineMusic</h1>
   <p>面向 Android 的自定义源音乐播放器</p>
   <p>
@@ -19,9 +19,9 @@
 </div>
 
 <div align="center">
-  <img src="./screenshots/showcase-player.png" width="760" alt="CyshineMusic 播放器展示，蓝色与绿色封面取色界面">
+  <img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/showcase-player.png" width="760" alt="CyshineMusic 播放器展示，蓝色与绿色封面取色界面">
   <br>
-  <img src="./screenshots/showcase-lyrics.png" width="760" alt="CyshineMusic 逐字歌词展示，蓝色与粉色歌词界面">
+  <img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/showcase-lyrics.png" width="760" alt="CyshineMusic 逐字歌词展示，蓝色与粉色歌词界面">
 </div>
 
 ## 项目简介
@@ -35,7 +35,7 @@ CyshineMusic 是一个使用 Flutter 构建的 Android 音乐客户端，提供�
 欢迎加入 QQ 群交流使用问题、功能建议和开发想法：`949229928`。
 
 <div align="center">
-  <img src="./screenshots/qq-group.jpg" width="260" alt="CyshineMusic QQ 交流群二维码">
+  <img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/qq-group.jpg" width="260" alt="CyshineMusic QQ 交流群二维码">
   <br>
   <sub>QQ 群：949229928</sub>
 </div>
@@ -57,29 +57,29 @@ CyshineMusic 是一个使用 Flutter 构建的 Android 音乐客户端，提供�
 
 <table>
   <tr>
-    <td align="center"><img src="./screenshots/discovery.jpg" width="180" alt="发现页的官方排行榜与精选歌单"><br>发现</td>
-    <td align="center"><img src="./screenshots/discovery-platforms.jpg" width="180" alt="发现页的音乐平台选择菜单"><br>平台切换</td>
-    <td align="center"><img src="./screenshots/rankings.jpg" width="180" alt="音乐排行榜列表"><br>排行榜</td>
-    <td align="center"><img src="./screenshots/search-apple-music.jpg" width="180" alt="Apple Music 搜索结果中的艺人和歌曲"><br>Apple Music 搜索</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/discovery.jpg" width="180" alt="发现页的官方排行榜与精选歌单"><br>发现</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/discovery-platforms.jpg" width="180" alt="发现页的音乐平台选择菜单"><br>平台切换</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/rankings.jpg" width="180" alt="音乐排行榜列表"><br>排行榜</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/search-apple-music.jpg" width="180" alt="Apple Music 搜索结果中的艺人和歌曲"><br>Apple Music 搜索</td>
   </tr>
   <tr>
-    <td align="center"><img src="./screenshots/playlist-detail.jpg" width="180" alt="在线歌单的封面、简介与歌曲列表"><br>歌单详情</td>
-    <td align="center"><img src="./screenshots/playlist-detail-green.jpg" width="180" alt="按歌单封面取色的绿色详情页"><br>歌单封面取色</td>
-    <td align="center"><img src="./screenshots/local-songs.jpg" width="180" alt="本地歌曲列表"><br>本地歌曲</td>
-    <td align="center"><img src="./screenshots/settings.jpg" width="180" alt="应用设置首页"><br>设置</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/playlist-detail.jpg" width="180" alt="在线歌单的封面、简介与歌曲列表"><br>歌单详情</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/playlist-detail-green.jpg" width="180" alt="按歌单封面取色的绿色详情页"><br>歌单封面取色</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/local-songs.jpg" width="180" alt="本地歌曲列表"><br>本地歌曲</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/settings.jpg" width="180" alt="应用设置首页"><br>设置</td>
   </tr>
   <tr>
-    <td align="center"><img src="./screenshots/player-disc.jpg" width="180" alt="蓝色播放器的圆形专辑封面"><br>圆形封面</td>
-    <td align="center"><img src="./screenshots/player-cover.jpg" width="180" alt="暖色播放器的方形专辑封面"><br>方形封面</td>
-    <td align="center"><img src="./screenshots/player-lyrics.jpg" width="180" alt="播放中的逐字歌词与翻译"><br>逐字歌词</td>
-    <td align="center"><img src="./screenshots/player-settings.jpg" width="180" alt="播放界面设置与歌词样式调节"><br>播放界面设置</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/player-disc.jpg" width="180" alt="蓝色播放器的圆形专辑封面"><br>圆形封面</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/player-cover.jpg" width="180" alt="暖色播放器的方形专辑封面"><br>方形封面</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/player-lyrics.jpg" width="180" alt="播放中的逐字歌词与翻译"><br>逐字歌词</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/player-settings.jpg" width="180" alt="播放界面设置与歌词样式调节"><br>播放界面设置</td>
   </tr>
 </table>
 
 ### 平板视图
 
 <div align="center">
-  <img src="./screenshots/player-tablet.jpg" width="760" alt="平板横屏播放器，左侧封面与播放控制，右侧歌词与翻译">
+  <img src="https://raw.githubusercontent.com/KevinllBin/CyShineMusic/main/screenshots/player-tablet.jpg" width="760" alt="平板横屏播放器，左侧封面与播放控制，右侧歌词与翻译">
 </div>
 
 ## 开发环境
